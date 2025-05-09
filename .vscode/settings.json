@@ -1,0 +1,13 @@
+{
+    "files.associations": {
+        "inttypes.h": "c",
+        "libkeccak.h": "c",
+        "util.h": "c",
+        "keccak.h": "c",
+        "__node_handle": "c",
+        "math.h": "c",
+        "__locale": "c",
+        "random.h": "c",
+        "string.h": "c"
+    }
+}
