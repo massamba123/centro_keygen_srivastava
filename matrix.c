@@ -1338,3 +1338,39 @@ int inverse_matrix_mat(mat_t *A, mat_t *inverse) {
 
 	return 1;
 }
+void secret_dyadic_bin_matrix(binmat_t H, gf_t *u, gf_t *v, gf_t *z) {
+
+	gf_t *Z;
+	Z = (gf_t *) calloc(code_length, sizeof(gf_t));
+	int i, j, k, l = 0;
+	gf_t hij = 1, h = 1;
+	//+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+	//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+	///// Zi fillfull the following restriction: Zis+j=Zis, for i=0...n0-1, j=0...s-1
+	//// That means that Z0=Z1=...=Z(s-1); Zs=Z(s+1)=...=Z(2s-1);  ... Z(n-s-1)=Z(n-s)=...=Z(n-1)
+	//// At the end, we just have to choose n0 distincts elements.
+	///////////////////////////////////////////////////////////////////////////////////////////////////////
+
+	for (i = 0; i < n0_val; i++) {
+		for (j = 0; j < order; j++) {
+			Z[i * (order) + j] = z[i];
+		}
+	}
+
+	for (j = 0; j < code_length; ++j) {
+
+		for (i = 0; i < order; ++i) {
+			hij = gf_inv(u[i] ^ v[j]);
+			h = Z[j];
+			for (l = 0; l < pol_deg; ++l) {
+				h = gf_mul(h, hij);
+				for (k = 0; k < EXT_DEGREE; ++k) {
+					if (h & (1 << k)) {
+						mat_set_coeff_to_one(H, k*pol_deg*order+l*order+i, j); //the co-eff. are set in 2^0,...,2^11 ; 2^0,...,2^11 format along the rows/cols?
+					}
+				}
+			}
+
+		}
+	}
+}

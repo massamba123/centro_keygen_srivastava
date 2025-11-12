@@ -5,7 +5,7 @@ OBJ      = gf.o rng.o matrix.o key_gen.o keccak.o util.o encapsulation.o poly.o 
 LINKOBJ  = gf.o rng.o matrix.o key_gen.o keccak.o util.o encapsulation.o poly.o decoding.o main.o
 INCS     = 
 CXXINCS  = 
-BIN      = Centro
+BIN      = CentroSrivastava
 LFLAGS=
 CFLAGS= -c -Wall -I. 
 RM       = rm -f
@@ -24,4 +24,4 @@ $(BIN): $(OBJ)
 	$(CC) $(CPPFLAGS) $(CFLAGS) -c -o $@ $<
 	
 gen: clean-custom
-	$(CC) main_genparams.c -o main_genparams
+	$(CC) main_genparams.c -o main_genparamss

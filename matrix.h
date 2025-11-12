@@ -112,5 +112,6 @@ mat_t matrix_multiplication(mat_t A, mat_t B);
 mat_t matrix_copy(mat_t A);
 int matrix_inverse_gauss_jordan(mat_t *A, mat_t *inverse);
 int inverse_matrix_mat(mat_t *A, mat_t *inverse);
+void secret_dyadic_bin_matrix(binmat_t H, gf_t *u, gf_t *v, gf_t *z);
 #endif
 

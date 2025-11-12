@@ -5,10 +5,10 @@
 // nombre de long pour stocker nb_bits bits
 #define BITS_TO_LONG(nb_bits) (((nb_bits) - 1) / BITS_PER_LONG + 1)
 #define BITS_TO_SHORT(nb_bits) (((nb_bits) - 1) / BIT_SIZE_OF_SHORT + 1)
-#define pol_deg 3
-#define code_length 5120
-#define order 128
-#define EXT_DEGREE 13
+#define pol_deg 2
+#define code_length 3200
+#define order 64
+#define EXT_DEGREE 12
 #define CENTRO_EXT_DEGREE 32
 #define mst (order*pol_deg*EXT_DEGREE)
 #define mt1 (order*EXT_DEGREE)

@@ -227,8 +227,9 @@ int key_pair_centro(binmat_t Hs, binmat_t *R, mat_t H, gf_t *alpha, gf_t *z, gf_
 	while (return_value != H1.rown)
 	{
 	generate_constrained_elements(gf_card(), order, n, 1, w, alpha,z);
-	Hk=build_parit_check_srivastava_code(z, alpha,w,s);
-	secret_sym_bin_matrix_srivastava(H1,Hk);
+	// Hk=build_parit_check_srivastava_code(z, alpha,w,s);
+	// secret_sym_bin_matrix_srivastava(H1,Hk);
+	secret_dyadic_bin_matrix(H1,w,alpha,z);
 	return_value = gausselim(H1);
 	}
 	*R = mat_ini(n-r, n);

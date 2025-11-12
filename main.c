@@ -39,7 +39,7 @@ int main()
     m = random_m(n-r);
     key_pair_centro(Hs, &G, H, alpha, z,w,s);
     mat_t C = get_invetible_matrix_grom_params(w);
-    build_parit_check_srivastava_code(z, alpha,w,s);
+    // build_parit_check_srivastava_code(z, alpha,w,s);
     H = build_parit_check_srivastava_code(z, alpha,w,s);
     mat_t H_alternant = matrix_multiplication(C,H);
     // // aff_bin_mat(G);
